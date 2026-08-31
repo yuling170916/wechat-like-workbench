@@ -1,0 +1,8 @@
+interface:
+  display_name: "微信点赞工作台"
+  short_description: "生成可安装的聊天链接批量处理与点赞辅助 Chrome 扩展"
+  brand_color: "#BFFF5A"
+  default_prompt: "Use $wechat-like-workbench to create a local Chrome extension that parses pasted chat records and safely queues supported like links."
+
+policy:
+  allow_implicit_invocation: true

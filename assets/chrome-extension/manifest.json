@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "点赞工作台",
+  "version": "0.1.0",
+  "description": "粘贴微信聊天记录，筛选点赞链接，并在你授权的网站中逐个执行。",
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "打开点赞工作台"
+  },
+  "options_page": "dashboard.html"
+}

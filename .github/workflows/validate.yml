@@ -1,0 +1,22 @@
+name: Validate skill and extension
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate extension structure
+        run: node scripts/validate_extension.mjs assets/chrome-extension
+      - name: Run parser tests
+        run: npm test --prefix assets/chrome-extension
+      - name: Test scaffold command
+        run: python3 scripts/scaffold_extension.py /tmp/wechat-like-workbench-test
+      - name: Test release packaging
+        run: python3 scripts/package_extension.py assets/chrome-extension /tmp/wechat-like-workbench.zip

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>点赞演示页</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main class="demo-shell">
+      <div class="demo-topline">
+        <span>LOCAL DEMO</span>
+        <span>点赞工作台</span>
+      </div>
+
+      <article class="art-card">
+        <div class="artwork" aria-label="抽象绿色山谷插画">
+          <i class="sun"></i>
+          <i class="hill hill-one"></i>
+          <i class="hill hill-two"></i>
+          <i class="path"></i>
+        </div>
+        <div class="card-copy">
+          <p class="kicker">今日作品</p>
+          <h1>去有风的地方</h1>
+          <p>这是扩展自带的安全演示页。它不会联网，也不会访问任何真实账号。</p>
+
+          <div class="like-row">
+            <button id="demo-like-button" type="button" aria-label="点赞" aria-pressed="false">
+              <span aria-hidden="true">♥</span>
+              <span id="like-label">点赞</span>
+            </button>
+            <span class="like-count"><strong id="like-count">128</strong> 人喜欢</span>
+          </div>
+        </div>
+      </article>
+
+      <p class="hint" id="demo-hint">从工作台运行演示任务后，这里的按钮会被自动点击。</p>
+    </main>
+
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

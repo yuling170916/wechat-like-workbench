@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>点赞工作台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="点赞工作台">
+          <span class="brand-mark">赞</span>
+          <span>点赞工作台</span>
+          <span class="version">原型版</span>
+        </div>
+        <button class="button button-ghost" id="open-demo-page" type="button">查看演示页面</button>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">CHAT → LINKS → LIKES</p>
+          <h1>
+            <span class="headline-line">把零散的<span class="gradient-word">点赞请求</span>，</span>
+            <span class="headline-line">变成一张清楚的待办单。</span>
+          </h1>
+          <p class="hero-copy">聊天记录只在本机处理。开始前由你检查清单，扩展只访问你明确授权的网站。</p>
+          <div class="privacy-chip"><span class="pulse"></span> 本地处理 · 不上传聊天记录 · 不保存密码</div>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel input-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-number">01</span>
+                <h2>粘贴聊天记录</h2>
+              </div>
+              <button class="text-button" id="load-sample" type="button">填入示例</button>
+            </div>
+
+            <label class="sr-only" for="chat-input">微信聊天记录</label>
+            <textarea
+              id="chat-input"
+              spellcheck="false"
+              placeholder="例如：&#10;小林 10:22&#10;麻烦帮忙点个赞，谢谢～&#10;https://example.com/activity/123"
+            ></textarea>
+
+            <div class="input-footer">
+              <label class="check-row">
+                <input id="only-like-requests" type="checkbox" checked />
+                <span>只保留明确要求点赞、投票或助力的链接</span>
+              </label>
+              <button class="button button-primary" id="parse-button" type="button">
+                生成清单
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <aside class="panel summary-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-number">02</span>
+                <h2>处理概览</h2>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric">
+                <strong id="metric-found">0</strong>
+                <span>识别链接</span>
+              </div>
+              <div class="metric">
+                <strong id="metric-selected">0</strong>
+                <span>准备处理</span>
+              </div>
+              <div class="metric metric-wide">
+                <strong id="metric-sites">0</strong>
+                <span>涉及网站</span>
+              </div>
+            </div>
+
+            <button class="demo-card" id="add-demo-task" type="button">
+              <span class="demo-icon">✓</span>
+              <span>
+                <strong>先跑一次安全演示</strong>
+                <small>加入扩展自带的本地点赞页</small>
+              </span>
+              <span aria-hidden="true">＋</span>
+            </button>
+
+            <div class="safety-note">
+              <strong>执行边界</strong>
+              <p>验证码、登录授权和无法确认的按钮会自动停下，不会尝试绕过。</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="panel queue-panel">
+          <div class="queue-header">
+            <div>
+              <span class="step-number">03</span>
+              <h2>确认并执行</h2>
+              <p>通用识别适合普通网页；真实网站后续可增加专用适配器。</p>
+            </div>
+            <div class="queue-actions">
+              <button class="text-button danger-text" id="clear-list" type="button">清空</button>
+              <button class="button button-stop" id="stop-button" type="button" hidden>停止</button>
+              <button class="button button-primary" id="run-button" type="button" disabled>
+                开始处理 <span id="run-count">0</span> 项
+              </button>
+            </div>
+          </div>
+
+          <div class="options-strip">
+            <label class="check-row compact">
+              <input id="close-tabs" type="checkbox" checked />
+              <span>完成后关闭处理页</span>
+            </label>
+            <label class="check-row compact">
+              <input id="focus-tabs" type="checkbox" />
+              <span>处理时显示目标页</span>
+            </label>
+            <span class="options-spacer"></span>
+            <span id="run-state" class="run-state">等待清单</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="check-cell"><input id="select-all" type="checkbox" aria-label="全选" /></th>
+                  <th>请求内容</th>
+                  <th>网站</th>
+                  <th>类型</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="task-list"></tbody>
+            </table>
+
+            <div class="empty-state" id="empty-state">
+              <div class="empty-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+              <strong>还没有待处理链接</strong>
+              <p>粘贴聊天记录后生成清单，或者先加入演示任务。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>点赞工作台 · Chrome 原型</span>
+        <span>所有操作由你发起，可随时停止</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
